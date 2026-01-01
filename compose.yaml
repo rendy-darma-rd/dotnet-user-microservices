@@ -1,0 +1,28 @@
+services:
+  user-service:
+    build: ./UserService
+    ports:
+      - "5001:8080"
+    develop:
+      watch:
+        - action: rebuild
+          path: ./UserService
+          target: /app
+          ignore:
+            - bin/
+            - obj/
+
+  user-info-service:
+    build: ./UserInfoService
+    ports:
+      - "5002:8080"
+    depends_on:
+      - user-service
+    develop:
+      watch:
+        - action: rebuild
+          path: ./UserInfoService
+          target: /app
+          ignore:
+            - bin/
+            - obj/
